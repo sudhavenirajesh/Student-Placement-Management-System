@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Placement Management{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if session.get('admin_id') %}
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <span class="brand-mark">SP</span>
+        <div><strong>Placement</strong><small>Management</small></div>
+    </div>
+    <nav>
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">Dashboard</a>
+        <a href="{{ url_for('students') }}" class="{{ 'active' if request.endpoint in ['students', 'add_student', 'edit_student'] else '' }}">Students</a>
+        <a href="{{ url_for('eligible_students') }}" class="{{ 'active' if request.endpoint == 'eligible_students' else '' }}">Eligible Students</a>
+        <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint in ['reports', 'export_reports'] else '' }}">Reports</a>
+        <a href="{{ url_for('register') }}" class="{{ 'active' if request.endpoint == 'register' else '' }}">Add Admin</a>
+    </nav>
+    <form action="{{ url_for('logout') }}" method="post" class="logout-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="logout-button">Logout</button>
+    </form>
+</aside>
+<main class="main-content">
+    <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation">&#9776;</button>
+        <div>
+            <span class="muted">Administrator</span>
+            <strong>{{ session.get('admin_username') }}</strong>
+        </div>
+    </header>
+{% else %}
+<main class="login-main">
+{% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-area">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

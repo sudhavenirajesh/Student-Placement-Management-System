@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Eligible Students - Placement Management{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Placement Eligibility</p><h1>Eligible Students</h1></div></div>
+<article class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Branch</th><th>CGPA</th><th>Backlogs</th><th>Graduation Year</th></tr></thead>
+            <tbody>
+            {% for student in students %}
+            <tr><td>{{ student.id }}</td><td>{{ student.full_name }}</td><td>{{ student.email }}</td><td>{{ student.phone }}</td><td>{{ student.branch }}</td><td>{{ "%.2f"|format(student.cgpa) }}</td><td>{{ student.active_backlogs }}</td><td>{{ student.graduation_year }}</td></tr>
+            {% else %}
+            <tr><td colspan="8" class="empty">No eligible students found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</article>
+{% endblock %}

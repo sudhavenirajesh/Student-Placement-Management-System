@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Add Student - Placement Management{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Student Management</p><h1>Add Student</h1></div></div>
+<section class="panel form-panel">
+    <form method="post" class="student-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        {% include "_student_form.html" %}
+        <div class="form-actions"><button type="submit" class="button primary">Save Student</button><a class="button ghost" href="{{ url_for('students') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

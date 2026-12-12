@@ -1,0 +1,16 @@
+<div class="form-grid">
+    <div class="field"><label for="full_name">Full Name</label><input id="full_name" name="full_name" value="{{ student.full_name|default('') }}" required></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ student.email|default('') }}" required></div>
+    <div class="field"><label for="phone">Phone Number</label><input id="phone" name="phone" value="{{ student.phone|default('') }}" required></div>
+    <div class="field"><label for="branch">Branch</label>
+        <select id="branch" name="branch" required>
+            <option value="">Select branch</option>
+            {% for branch in branches %}
+            <option value="{{ branch }}" {{ 'selected' if student.branch|default('') == branch else '' }}>{{ branch }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field"><label for="cgpa">CGPA (0-10)</label><input id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" value="{{ student.cgpa|default('') }}" required></div>
+    <div class="field"><label for="active_backlogs">Active Backlogs</label><input id="active_backlogs" name="active_backlogs" type="number" min="0" value="{{ student.active_backlogs|default('0') }}" required></div>
+    <div class="field"><label for="graduation_year">Graduation Year</label><input id="graduation_year" name="graduation_year" type="number" value="{{ student.graduation_year|default('') }}" required></div>
+</div>

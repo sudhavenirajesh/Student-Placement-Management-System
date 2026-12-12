@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Placement Management{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">Overview</p><h1>Dashboard</h1></div>
+</div>
+<section class="stats-grid">
+    <article class="stat-card"><span>Total Students</span><strong>{{ total_students }}</strong></article>
+    <article class="stat-card success"><span>Eligible</span><strong>{{ eligible_count }}</strong></article>
+    <article class="stat-card danger"><span>Not Eligible</span><strong>{{ non_eligible_count }}</strong></article>
+    <article class="stat-card"><span>Average CGPA</span><strong>{{ "%.2f"|format(average_cgpa) }}</strong></article>
+</section>
+<section class="dashboard-grid">
+    <article class="panel">
+        <div class="panel-heading"><h2>Branch-wise Statistics</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Branch</th><th>Students</th></tr></thead>
+                <tbody>
+                {% for row in branch_rows %}
+                <tr><td>{{ row.branch }}</td><td>{{ row.count }}</td></tr>
+                {% else %}
+                <tr><td colspan="2" class="empty">No student records yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><h2>Recent Registrations</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Branch</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.branch }}</td>
+                    <td><span class="badge {{ 'eligible' if is_eligible(student) else 'not-eligible' }}">{{ 'Eligible' if is_eligible(student) else 'Not Eligible' }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="empty">No recent registrations.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}
