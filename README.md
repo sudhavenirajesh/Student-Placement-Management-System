@@ -1,29 +1,111 @@
 # Student Placement Management System
 
-A beginner-friendly Flask web application for managing college students and checking placement eligibility.
+A beginner-friendly web application for managing student academic records and
+checking placement eligibility. The system allows college administrators to
+register, log in, manage student records, and generate placement reports from a
+single dashboard.
+
+Students are stored as records only. They do not receive accounts, passwords,
+login access, or dashboards.
+
+---
+
+## Project Objectives
+
+- Help administrators maintain student academic records digitally.
+- Automatically determine placement eligibility using CGPA and active backlog criteria.
+- Provide clear branch-wise and graduation-year reports.
+- Make student search, filtering, editing, and deletion quick and simple.
+- Demonstrate a complete Flask, SQLite, HTML, CSS, and JavaScript project.
+
+---
 
 ## Features
 
-- First-admin web registration or terminal setup
-- Additional admin creation only by authenticated admins
-- Admin login, logout, hashed passwords, and protected routes
+### Admin Features
+
+- First-admin web registration
+- Secure admin login and logout
+- Password hashing with Werkzeug
+- Protected administrator pages
+- Authenticated admins can create additional admin accounts
+- Public registration is disabled after the first admin is created
 - Session and CSRF protection
-- Student record add, edit, delete, search, and filtering
-- Branch and graduation-year reports
-- Automatic eligible/not-eligible calculation
-- CSV export with spreadsheet formula protection
-- Responsive HTML, CSS, and JavaScript interface
-- No student accounts or student login
 
-## Technology Stack
+### Student Management
 
-- Python 3
-- Flask
-- SQLite (`sqlite3`)
-- HTML5, CSS3, and JavaScript
-- Jinja2 templates
+- Add student records
+- Edit student records
+- Delete student records with confirmation
+- View all student records
+- Search by student name or email
+- Filter by branch and graduation year
+- Students are records only and do not have login accounts
 
-## Folder Structure
+### Placement Eligibility
+
+- Eligible when CGPA is at least `7.0`
+- Eligible when active backlogs are `0`
+- Clear eligible/not-eligible status
+- Ineligibility reasons are displayed in reports
+- Eligibility values are easy to modify in `app.py`
+
+### Dashboard and Reports
+
+- Total registered students
+- Total eligible students
+- Total not-eligible students
+- Average CGPA
+- Branch-wise student statistics
+- Recent student registrations
+- Placement eligibility reports
+- Branch-wise and graduation-year reports
+- CSV report download
+
+---
+
+## Technologies Used
+
+| Area | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Database | SQLite using Python `sqlite3` |
+| Frontend | HTML5, CSS3, JavaScript |
+| Templates | Flask Jinja2 |
+| Password Security | Werkzeug password hashing |
+| Development Platform | Windows PowerShell |
+
+No React, Node.js, MongoDB, paid service, or external database service is used.
+
+---
+
+## Screenshots
+
+Place screenshots in a `screenshots/` folder and replace the placeholders below.
+
+### Login Page
+
+![Login Page](screenshots/login-page.png)
+
+### Admin Registration
+
+![Admin Registration](screenshots/admin-registration.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Student Management
+
+![Student Management](screenshots/students-page.png)
+
+### Placement Reports
+
+![Placement Reports](screenshots/reports-page.png)
+
+---
+
+## Project Folder Structure
 
 ```text
 Student-Placement-Management-System/
@@ -34,7 +116,7 @@ Student-Placement-Management-System/
 |-- test_app.py
 |-- README.md
 |-- .gitignore
-|-- .secret-key
+|-- venv/
 |-- templates/
 |   |-- base.html
 |   |-- login.html
@@ -47,36 +129,82 @@ Student-Placement-Management-System/
 |   |-- eligible_students.html
 |   `-- reports.html
 `-- static/
-    |-- css/style.css
-    `-- js/script.js
+    |-- css/
+    |   `-- style.css
+    `-- js/
+        `-- script.js
 ```
 
-## Installation on Windows PowerShell
+---
 
-Open PowerShell and run:
+## Installation on Windows
+
+### 1. Open PowerShell
+
+Open PowerShell and move to the project directory:
 
 ```powershell
 cd "C:\Users\sudha\OneDrive\Desktop\Student-Placement-Management-System"
-py -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation, allow scripts only for this PowerShell session:
+### 2. Create a Virtual Environment
+
+```powershell
+py -m venv venv
+```
+
+### 3. Activate the Virtual Environment
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks script activation, allow scripts for the current PowerShell
+window only:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\venv\Scripts\Activate.ps1
 ```
 
-## Create the Initial Admin Account
+After activation, the terminal will normally display `(venv)` at the beginning
+of the prompt.
 
-You can register the first admin directly at
-<http://127.0.0.1:5000/register>. Public registration becomes disabled after the
-first admin account exists.
+### 4. Install Dependencies
 
-You can also create an admin through the terminal:
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+---
+
+## Admin Account Creation
+
+The application does not contain a hardcoded admin password.
+
+### Option 1: Register through the browser
+
+Start the application and open:
+
+```text
+http://127.0.0.1:5000/register
+```
+
+Enter:
+
+- Full name
+- Username
+- Email
+- Password
+- Confirm password
+
+Public registration is available only until the first admin account is created.
+An existing admin can open `/register` to create additional administrators.
+
+### Option 2: Create an admin from the terminal
+
+Activate the virtual environment and run:
 
 ```powershell
 cd "C:\Users\sudha\OneDrive\Desktop\Student-Placement-Management-System"
@@ -84,23 +212,22 @@ cd "C:\Users\sudha\OneDrive\Desktop\Student-Placement-Management-System"
 flask --app app create-admin
 ```
 
-Enter:
+The command asks for:
 
 1. Admin username
-2. Admin name
+2. Admin full name
 3. Admin email
 4. Password
 5. Password confirmation
 
-The username must be at least 3 characters and the password must be at least 8
-characters. Password input is hidden while typing, and the confirmation prompt
-prevents mismatched passwords. Passwords are stored only as Werkzeug password
-hashes. Duplicate usernames and email addresses are rejected.
+Duplicate usernames and email addresses are not allowed. Passwords are stored
+as secure Werkzeug password hashes, not plain text.
 
-To log in, open <http://127.0.0.1:5000/login>, enter the exact admin username in the
-**Username** field, and enter the password.
+---
 
-## Run Locally
+## Run the Application
+
+Activate the environment and run Flask:
 
 ```powershell
 cd "C:\Users\sudha\OneDrive\Desktop\Student-Placement-Management-System"
@@ -108,71 +235,135 @@ cd "C:\Users\sudha\OneDrive\Desktop\Student-Placement-Management-System"
 flask --app app run --debug
 ```
 
-Open <http://127.0.0.1:5000> in a browser.
+Open the application in a browser:
 
-## Database
+```text
+http://127.0.0.1:5000
+```
 
-`placement.db` is created automatically at first startup. Restarting the application does not delete existing data. The database contains:
+Login URL:
 
-- `admins`: administrator names, usernames, emails, and Werkzeug password hashes
-- `students`: student records
+```text
+http://127.0.0.1:5000/login
+```
 
-Do not edit or commit `placement.db` unless you intentionally need to distribute a database snapshot.
+Use the username and password created for the administrator.
 
-The application creates additive `full_name` and `email` columns in the existing admin
-table when needed. It does not recreate or reset tables.
+Stop the server with `Ctrl+C` in the PowerShell terminal.
 
-## Eligibility Criteria
+---
 
-The initial criteria are defined near the top of `app.py`:
+## Database Description
 
-- CGPA must be at least `7.0`
-- Active backlogs must be `0`
+The application uses `placement.db`, a local SQLite database.
 
-Change `MINIMUM_CGPA` or `MAXIMUM_BACKLOGS` when the college policy changes.
+It is created automatically when Flask starts if it does not already exist.
+Restarting the application does not reset or delete existing database records.
 
-## Run Tests
+### `admins` Table
+
+Stores administrator information:
+
+- Admin ID
+- Full name
+- Username
+- Email
+- Werkzeug password hash
+- Creation date
+
+### `students` Table
+
+Stores student records:
+
+- Student ID
+- Full name
+- Email
+- Phone number
+- Branch
+- CGPA
+- Active backlogs
+- Graduation year
+- Registration date
+
+Do not commit real student information or a database containing sensitive data
+to a public repository. Add `placement.db` to `.gitignore` if the database should
+remain private.
+
+---
+
+## Run Automated Tests
+
+From the project directory:
 
 ```powershell
 python -m unittest -v test_app.py
 ```
 
-## Security and Data Notes
+The tests cover admin authentication, registration, protected routes, password
+hashing, student CRUD operations, eligibility, duplicate records, filtering,
+CSV export, and CSRF protection.
 
-- Student passwords and student accounts are not created.
-- Passwords are stored with Werkzeug secure password hashes.
-- POST forms use per-session CSRF tokens.
-- Database operations use parameterized SQL.
-- Admin usernames and emails are checked case-insensitively.
-- CSV values that begin with spreadsheet formula characters are neutralized.
-- `.secret-key` keeps sessions valid across local restarts and is ignored by Git.
+---
 
-For a real public deployment, set `SECRET_KEY` to a strong environment variable and
-enable HTTPS. This project is intended for local use only until deployed.
+## Project Security
 
-## Quality Audit Summary
+- SQL queries use parameterized values
+- Admin passwords use Werkzeug secure hashing
+- Admin pages require login
+- POST forms use per-session CSRF tokens
+- Session cookies use HTTP-only and strict same-site settings
+- CSV values beginning with spreadsheet formula characters are neutralized
+- Student accounts and student passwords are not created
 
-The final audit verified:
+---
 
-- Python source compilation
-- Login, logout, registration, and protected routes
-- Werkzeug password hashing and password verification
-- Student add, edit, delete, search, and filter operations
-- Eligible/not-eligible calculations
-- Branch and graduation-year CSV reports
-- CSRF rejection for missing or invalid tokens
-- Spreadsheet formula neutralization in CSV exports
-- SQLite preservation and case-insensitive admin uniqueness indexes
-- HTML forms and responsive CSS navigation
+## Future Enhancements
 
-No database or existing record reset was performed.
+- Password reset and forgot-password support
+- Admin profile and password update
+- Pagination for large student lists
+- Advanced eligibility criteria
+- Placement company and job-opening management
+- Interview and selection scheduling
+- Excel and PDF report export
+- Role-based administrator permissions
+- Email notifications
+- Student resume document uploads
+- Audit logs for administrator actions
+- Database backup and restore
+- Deployment configuration with HTTPS
 
-## Screenshots
+---
 
-Add project screenshots here:
+## Troubleshooting
 
-1. Login page
-2. Dashboard
-3. Student list
-4. Add/edit student form
-5. Placement report
+### Virtual Environment Will Not Activate
+
+Run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\venv\Scripts\Activate.ps1
+```
+
+### Invalid Username or Password
+
+Confirm that an admin account exists in `placement.db`. If none exists, register
+the first admin at `/register` or create one with `flask --app app create-admin`.
+
+### Module Not Found
+
+Activate the virtual environment, then install the dependencies:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+### Port Already in Use
+
+Stop the existing Flask process or run Flask on another port:
+
+```powershell
+flask --app app run --debug --port 5001
+```
